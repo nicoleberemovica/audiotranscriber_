@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Audio Transcriber
 
-## Getting Started
+A full-stack web app that transcribes audio files (mp3, wav, m4a) to text using OpenAI's Whisper large-v3 model via the Hugging Face Inference API — **completely free**.
 
-First, run the development server:
+## Features
+
+- Drag-and-drop or click-to-upload audio files
+- Supports MP3, WAV, M4A (up to 4 MB)
+- Animated progress indicator during transcription
+- Download the transcript as a `.txt` file
+- Responsive, clean UI
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + TypeScript
+- **Tailwind CSS v4**
+- **Hugging Face Inference API** — `openai/whisper-large-v3` (free)
+- **Vercel** for deployment
+
+---
+
+## Local Development Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/audio-transcriber.git
+cd audio-transcriber
+npm install
+```
+
+### 2. Get a free Hugging Face API token
+
+1. Sign up at [huggingface.co](https://huggingface.co)
+2. Go to **Settings > Access Tokens**
+3. Click **New token**
+4. Choose **Fine-grained**, give it any name
+5. Under **Permissions**, enable **Make calls to the serverless Inference API**
+6. Click **Create token** and copy it
+
+### 3. Create `.env.local`
+
+Create a file called `.env.local` in the project root:
+
+```
+HF_TOKEN=hf_your_token_here
+```
+
+Replace `hf_your_token_here` with your actual token.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment on Vercel
 
-## Learn More
+### 1. Push to GitHub
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git add .
+git commit -m "Initial commit"
+git push
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Import on Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Click **Import** next to your `audio-transcriber` repository
+3. Leave all settings as defaults (Vercel auto-detects Next.js)
+4. Before clicking **Deploy**, go to **Environment Variables** and add:
+   - **Name:** `HF_TOKEN`
+   - **Value:** your Hugging Face token
+5. Click **Deploy**
 
-## Deploy on Vercel
+Every push to the `main` branch will trigger an automatic redeployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `HF_TOKEN` | Yes | Hugging Face API token for Whisper inference |
+
+---
+
+## Known Limitations
+
+| Limitation | Details |
+|---|---|
+| **File size** | Maximum 4 MB per file (Vercel Hobby plan body limit) |
+| **Cold start** | First transcription after inactivity takes 20–30 seconds while the Whisper model loads |
+| **Timeout** | 60-second maximum on the free Vercel Hobby plan — very long audio files may time out |
+| **Format** | Only MP3, WAV, and M4A are supported |
+
+**Tip:** If you get a "model loading" error, wait 30 seconds and click **Try Again** — the model will be warm on the second attempt.
+
+---
+
+## Project Structure
+
+```
+├── app/
+│   ├── api/transcribe/route.ts   # Backend: receives audio, calls Hugging Face, returns transcript
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   ├── TranscribeApp.tsx          # Main state machine
+│   ├── DropZone.tsx               # File upload UI
+│   ├── ProgressBar.tsx            # Animated progress indicator
+│   └── TranscriptOutput.tsx       # Displays result + download button
+├── lib/
+│   └── constants.ts               # Shared config (file limits, MIME types, API URL)
+├── vercel.json                     # Sets 60s function timeout
+└── .env.local                      # Your HF_TOKEN (never committed)
+```
