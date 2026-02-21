@@ -14,4 +14,4 @@ export const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB — safe under Vercel's 4
 export const MAX_FILE_MB = 4;
 
 export const HF_MODEL = 'openai/whisper-large-v3';
-export const HF_API_URL = `https://api-inference.huggingface.co/models/${HF_MODEL}`;
+export const HF_API_URL = `https://router.huggingface.co/hf-inference/models/${HF_MODEL}`;

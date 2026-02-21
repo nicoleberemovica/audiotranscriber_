@@ -34,8 +34,8 @@ npm install
 1. Sign up at [huggingface.co](https://huggingface.co)
 2. Go to **Settings > Access Tokens**
 3. Click **New token**
-4. Choose **Fine-grained**, give it any name
-5. Under **Permissions**, enable **Make calls to the serverless Inference API**
+4. Choose **Fine-grained**, give it any name (e.g. "audio-transcriber")
+5. Under **Permissions**, enable **Make calls to the Inference Providers**
 6. Click **Create token** and copy it
 
 ### 3. Create `.env.local`
