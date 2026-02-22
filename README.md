@@ -1,6 +1,8 @@
-Access website here: https://audiotranscriber-two.vercel.app/
+
 
 # Audio Transcriber
+
+Access website here: https://audiotranscriber-two.vercel.app/ 
 
 A full-stack web app that transcribes audio files (mp3, wav, m4a) to text using OpenAI's Whisper large-v3 model via the Hugging Face Inference API — **completely free**.
 
